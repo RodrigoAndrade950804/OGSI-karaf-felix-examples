@@ -1,0 +1,73 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>karaf-osgi-example</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>bundle-impl</artifactId>
+    <packaging>bundle</packaging>
+
+    <dependencies>
+
+        <!-- API del servicio -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>bundle-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Framework OSGi -->
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.core</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- Plugin para generar bundles OSGi -->
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>5.1.9</version>
+                <extensions>true</extensions>
+
+                <configuration>
+                    <instructions>
+
+                        <Bundle-Name>Example Implementation Bundle</Bundle-Name>
+                        <Bundle-SymbolicName>com.example.bundle.impl</Bundle-SymbolicName>
+
+                        <!-- Activator correcto -->
+                        <Bundle-Activator>com.example.impl.Activator</Bundle-Activator>
+
+                        <!-- El paquete impl NO se exporta -->
+                        <Private-Package>
+                            com.example.impl
+                        </Private-Package>
+
+                        <Import-Package>
+                            com.example.service,
+                            org.osgi.framework,
+                            *
+                        </Import-Package>
+
+                    </instructions>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
